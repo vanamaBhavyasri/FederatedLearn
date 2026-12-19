@@ -1,0 +1,524 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication | FederatedLearn</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #f1f5f9;
+        }
+
+        /* Main Layout */
+        .layout {
+            min-height: 100vh;
+        }
+
+        /* Dashboard-matching Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #0f172a;
+            color: white;
+            padding: 30px 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .menu-title {
+            color: #8492a6;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 12px 15px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #1e3a5f;
+            color: #38bdf8;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        /* BACK TO DASHBOARD BUTTON */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            margin-bottom: 25px;
+            background: #ffffff;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #2563eb;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Statistics */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card, .panel {
+            background: #172235;
+            border: 1px solid #26364d;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+            color: #38bdf8;
+        }
+
+        .section-title {
+            margin: 28px 0 16px;
+            font-size: 20px;
+        }
+
+        /* Charts */
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .panel {
+            min-width: 0;
+        }
+
+        .panel h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .chart-container {
+            height: 280px;
+            position: relative;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+            font-size: 13px;
+        }
+
+        td {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .note {
+            color: #94a3b8;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        /* Tablet */
+        @media(max-width: 1000px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile */
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav a {
+                margin: 0;
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 22px 16px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">Federated<span>Learn</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/model">Global Model</a>
+            <a href="/clients">Clients</a>
+            <a href="/experiments">Experiments</a>
+            <a href="/communication" class="active">Communication</a>
+            <a href="/performance">Performance</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+
+        <h1>Communication Analysis</h1>
+
+        <p class="subtitle">
+            HTTP communication measurements and participation cost analysis
+        </p>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Actual HTTP Body Bytes</p>
+                <h2>14,320</h2>
+            </div>
+
+            <div class="card">
+                <p>Training Rounds</p>
+                <h2>5</h2>
+            </div>
+
+            <div class="card">
+                <p>Upload Bytes</p>
+                <h2>7,300</h2>
+            </div>
+
+            <div class="card">
+                <p>Download Bytes</p>
+                <h2>5,695</h2>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Actual HTTP Communication</h2>
+
+        <section class="charts">
+
+            <div class="panel">
+                <h3>Communication by Round</h3>
+                <div class="chart-container">
+                    <canvas id="roundChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Actual Data Transfer Breakdown</h3>
+                <div class="chart-container">
+                    <canvas id="transferChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Full vs Partial Participation</h3>
+                <div class="chart-container">
+                    <canvas id="participationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Upload and Download Comparison</h3>
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Participation Communication Results</h2>
+
+        <div class="panel table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Experiment</th>
+                        <th>Clients / Round</th>
+                        <th>Rounds</th>
+                        <th>Upload Bytes</th>
+                        <th>Download Bytes</th>
+                        <th>Total Bytes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Full Participation</td>
+                        <td>5</td>
+                        <td>50</td>
+                        <td>26,000</td>
+                        <td>24,000</td>
+                        <td>50,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Partial Participation</td>
+                        <td>3</td>
+                        <td>50</td>
+                        <td>15,600</td>
+                        <td>14,400</td>
+                        <td>30,000</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <h2 class="section-title">Actual HTTP Communication Summary</h2>
+
+        <div class="panel table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rounds</th>
+                        <th>Clients</th>
+                        <th>Download Bytes</th>
+                        <th>Upload Bytes</th>
+                        <th>Response Bytes</th>
+                        <th>Total HTTP Body Bytes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>5</td>
+                        <td>5</td>
+                        <td>5,695</td>
+                        <td>7,300</td>
+                        <td>1,325</td>
+                        <td>14,320</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note">
+                Partial participation used 40% fewer communication bytes
+                than full participation in the 50-round comparison experiment.
+                Actual HTTP body measurements are from a separate 5-round,
+                5-client experiment.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    Chart.defaults.color = "#cbd5e1";
+
+    new Chart(document.getElementById("roundChart"), {
+        type: "bar",
+        data: {
+            labels: ["Round 1", "Round 2", "Round 3", "Round 4", "Round 5"],
+            datasets: [{
+                label: "Total HTTP Body Bytes",
+                data: [2076, 3079, 3069, 3048, 3048],
+                backgroundColor: "#38bdf8"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    new Chart(document.getElementById("transferChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Upload", "Download", "Response"],
+            datasets: [{
+                data: [7300, 5695, 1325],
+                backgroundColor: ["#38bdf8", "#818cf8", "#34d399"]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    new Chart(document.getElementById("participationChart"), {
+        type: "bar",
+        data: {
+            labels: ["Full Participation", "Partial Participation"],
+            datasets: [{
+                label: "Total Communication Bytes",
+                data: [50000, 30000],
+                backgroundColor: ["#818cf8", "#34d399"]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("comparisonChart"), {
+        type: "bar",
+        data: {
+            labels: ["Full Participation", "Partial Participation"],
+            datasets: [
+                {
+                    label: "Upload Bytes",
+                    data: [26000, 15600],
+                    backgroundColor: "#38bdf8"
+                },
+                {
+                    label: "Download Bytes",
+                    data: [24000, 14400],
+                    backgroundColor: "#818cf8"
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>

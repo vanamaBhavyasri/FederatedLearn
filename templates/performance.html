@@ -1,0 +1,273 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FederatedLearn | Performance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Dashboard-matching Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #0f172a;
+            padding: 30px 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .menu-title {
+            color: #8492a6;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 12px 15px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #1e3a5f;
+            color: #38bdf8;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        /* Performance Charts */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            min-width: 0;
+        }
+
+        .chart-card h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .chart-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        /* Back to Dashboard Button */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            margin-bottom: 25px;
+            background: #ffffff;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #2563eb;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Tablet */
+        @media (max-width: 1000px) {
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav a {
+                margin: 0;
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            Federated<span>Learn</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/model">Global Model</a>
+            <a href="/clients">Clients</a>
+            <a href="/experiments">Experiments</a>
+            <a href="/communication">Communication</a>
+            <a href="/performance" class="active">Performance</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+
+        <header class="header">
+            <h1>Performance Analytics</h1>
+            <p>FederatedLearn experimental results and model evaluation</p>
+        </header>
+
+        <section class="chart-grid">
+
+            <div class="chart-card">
+                <h2>Accuracy Comparison</h2>
+                <img
+                    src="/static/graphs/accuracy_comparison.png"
+                    alt="Accuracy comparison graph">
+            </div>
+
+            <div class="chart-card">
+                <h2>Federated Learning Convergence</h2>
+                <img
+                    src="/static/graphs/convergence_graph.png"
+                    alt="Convergence graph">
+            </div>
+
+            <div class="chart-card">
+                <h2>Training and Aggregation Time</h2>
+                <img
+                    src="/static/graphs/execution_time.png"
+                    alt="Execution time graph">
+            </div>
+
+            <div class="chart-card">
+                <h2>Model Evaluation Comparison</h2>
+                <img
+                    src="/static/graphs/model_comparison.png"
+                    alt="Model comparison graph">
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

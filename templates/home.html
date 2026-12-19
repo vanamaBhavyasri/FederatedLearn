@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FederatedLearn | Collaborative Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #070d1a;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+:root {
+    --blue: #2563eb;
+    --cyan: #38bdf8;
+    --muted: #94a3b8;
+    --card: #0d1729;
+    --border: #1e3354;
+}
+
+nav {
+    min-height: 80px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7,13,26,.97);
+    border-bottom: 1px solid #17243b;
+    position: static;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    color: #aab8ce;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-button {
+    background: var(--blue);
+    color: white !important;
+    padding: 12px 18px;
+    border-radius: 7px;
+}
+
+.hero {
+    min-height: 640px;
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    background:
+    radial-gradient(ellipse at 80% 40%,rgba(37,99,235,.2),transparent 45%),
+    #070d1a;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid #1e477d;
+    border-radius: 30px;
+    color: #60c9ff;
+    background: rgba(37,99,235,.12);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,5vw,67px);
+    line-height: 1.13;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero-content > p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 23px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 5px 25px rgba(37,99,235,.25);
+}
+
+.primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    color: white;
+    border: 1px solid #334155;
+}
+
+.secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.hero-visual {
+    min-height: 390px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(145deg,#101e35,#0a1426);
+    padding: 28px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.35);
+    overflow: hidden;
+}
+
+.visual-title {
+    color: #dbeafe;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.visual-subtitle {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.network {
+    height: 260px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5px;
+}
+
+.clients {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    z-index: 2;
+}
+
+.client {
+    width: 82px;
+    height: 40px;
+    background: #152b4a;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.server {
+    width: 105px;
+    height: 105px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#2563eb,#0ea5e9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 35px rgba(37,99,235,.45);
+    z-index: 2;
+    text-align: center;
+}
+
+.server strong {
+    font-size: 12px;
+}
+
+.server small {
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.network-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.network-lines line {
+    stroke: #2874db;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+    animation: dash 3s linear infinite;
+}
+
+@keyframes dash {
+    to { stroke-dashoffset: -40; }
+}
+
+.visual-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #263852;
+    padding-top: 17px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.online {
+    color: #4ade80;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    padding: 35px 8%;
+    background: #0d1729;
+    border-top: 1px solid #17243b;
+    border-bottom: 1px solid #17243b;
+}
+
+.stat {
+    text-align: center;
+    padding: 15px;
+    border-right: 1px solid #263852;
+}
+
+.stat:last-child {
+    border: none;
+}
+
+.stat h2 {
+    color: var(--cyan);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.section h2 {
+    font-size: 35px;
+    margin-bottom: 17px;
+}
+
+.section-desc {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+
+
+.card {
+    padding: 28px 23px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 35px rgba(37,99,235,.1);
+}
+
+.card-icon {
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.workflow, .architecture {
+    background: #0b1527;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
+    text-align: left;
+}
+
+.step {
+    background: #101e35;
+    border: 1px solid #243957;
+    padding: 30px;
+    border-radius: 14px;
+}
+
+.step-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 20px;
+}
+
+.step h3 {
+    margin-bottom: 13px;
+}
+
+.step p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.architecture-flow {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.arch-box {
+    padding: 25px 12px;
+    background: #101e35;
+    border: 1px solid #2563eb;
+    border-radius: 13px;
+}
+
+.arch-box h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.arch-box p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.arch-arrow {
+    color: var(--cyan);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+.app-card {
+    min-height: 170px;
+}
+
+.results {
+    background: #0b1527;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.result-card {
+    padding: 28px;
+    background: #101e35;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.result-card h3 {
+    font-size: 30px;
+    color: var(--cyan);
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-note {
+    margin: 28px auto 0;
+    max-width: 750px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.privacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    text-align: left;
+}
+
+.privacy-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 13px;
+}
+
+.privacy-card h3 {
+    margin-bottom: 17px;
+    color: var(--cyan);
+}
+
+.privacy-card li {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-left: 18px;
+}
+
+.cta {
+    margin: 20px 8% 85px;
+    padding: 65px 25px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(120deg,#123c91,#075985);
+}
+
+.cta h2 {
+    font-size: 31px;
+    margin-bottom: 17px;
+}
+
+.cta p {
+    color: #dbeafe;
+    margin-bottom: 28px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.cta .btn {
+    background: white;
+    color: #1d4ed8;
+}
+
+footer {
+    padding: 35px 8%;
+    background: #050a13;
+    border-top: 1px solid #17243b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+@media(max-width:1050px) {
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media(max-width:800px) {
+    nav {
+        height: auto;
+        padding: 22px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 70px 6%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .steps, .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .arch-arrow {
+        transform: rotate(90deg);
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:550px) {
+    .privacy-grid {
+    grid-template-columns: 1fr;
+    }
+    .section {
+        padding: 70px 6%;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-visual {
+        padding: 20px 12px;
+    }
+
+    .client {
+        width: 58px;
+    }
+
+    .server {
+        width: 90px;
+        height: 90px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">Federated<span>Learn.</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#results">Results</a>
+        <a href="/dashboard" class="nav-button">Explore Platform ↗</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            NEXT-GENERATION COLLABORATIVE AI
+        </div>
+
+        <h1>
+            Intelligence<br>
+            Without <span>Boundaries.</span>
+        </h1>
+
+        <p>
+            Empowering multiple clients to collaboratively train
+            machine learning models while keeping their individual
+            datasets local. Discover a smarter approach to
+            collaborative artificial intelligence.
+        </p>
+
+        <div class="actions">
+            <a href="/dashboard" class="btn primary">
+                Explore Platform →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="visual-title">Federated Network Architecture</div>
+        <div class="visual-subtitle">Five-client system visualization</div>
+
+        <div class="network">
+
+            <svg class="network-lines" viewBox="0 0 400 260" preserveAspectRatio="none">
+                <line x1="65" y1="25" x2="290" y2="130"/>
+                <line x1="65" y1="78" x2="290" y2="130"/>
+                <line x1="65" y1="130" x2="290" y2="130"/>
+                <line x1="65" y1="182" x2="290" y2="130"/>
+                <line x1="65" y1="235" x2="290" y2="130"/>
+            </svg>
+
+            <div class="clients">
+                <div class="client">Client 01</div>
+                <div class="client">Client 02</div>
+                <div class="client">Client 03</div>
+                <div class="client">Client 04</div>
+                <div class="client">Client 05</div>
+            </div>
+
+            <div class="server">
+                <strong>GLOBAL</strong>
+                <strong>SERVER</strong>
+                <small>FedAvg</small>
+            </div>
+
+        </div>
+
+        <div class="visual-footer">
+            <div>5 Participating Clients</div>
+            <div class="online">● Network Concept</div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATISTICS -->
+<section class="stats">
+
+    <div class="stat">
+        <h2>05</h2>
+        <p>Participating Clients</p>
+    </div>
+
+    <div class="stat">
+        <h2>11</h2>
+        <p>Model Features</p>
+    </div>
+
+    <div class="stat">
+        <h2>4,255</h2>
+        <p>Training Records</p>
+    </div>
+
+    <div class="stat">
+        <h2>33/33</h2>
+        <p>Unit Tests Passed</p>
+    </div>
+
+</section>
+
+
+<!-- WORKFLOW -->
+<section class="section workflow">
+
+    <div class="section-label">THE WORKFLOW</div>
+
+    <h2>From Local Learning to Global Intelligence</h2>
+
+    <p class="section-desc">
+        Three coordinated stages bring the federated learning
+        process together.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Local Model Training</h3>
+            <p>Each participating client trains its local model using its own available training records.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Model Update Exchange</h3>
+            <p>Clients transmit model parameters to the central server instead of sending their raw datasets.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Global Aggregation</h3>
+            <p>The central server applies FedAvg to combine the received client updates.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section architecture" id="architecture">
+
+    <div class="section-label">SYSTEM ARCHITECTURE</div>
+
+    <h2>Inside the FederatedLearn System</h2>
+
+    <p class="section-desc">
+        A client-server architecture coordinates local model
+        training and global parameter aggregation.
+    </p>
+
+    <div class="architecture-flow">
+
+        <div class="arch-box">
+            <h3>Client Layer</h3>
+            <p>Five clients</p>
+            <p>Local datasets</p>
+            <p>Local model training</p>
+        </div>
+
+        <div class="arch-arrow">⇄</div>
+
+        <div class="arch-box">
+            <h3>Server Layer</h3>
+            <p>Central model</p>
+            <p>Update reception</p>
+            <p>FedAvg aggregation</p>
+        </div>
+
+        <div class="arch-arrow">→</div>
+
+        <div class="arch-box">
+            <h3>Global Model</h3>
+            <p>Updated parameters</p>
+            <p>Round tracking</p>
+            <p>Model monitoring</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REAL WORLD APPLICATIONS -->
+<section class="section workflow">
+
+    <div class="section-label">POTENTIAL APPLICATIONS</div>
+
+    <h2>Where Federated Learning Can Make a Difference</h2>
+
+    <p class="section-desc">
+        Federated learning can support collaboration across
+        organizations that need to learn from distributed data.
+        These are potential application areas, not deployments
+        performed by this project.
+    </p>
+
+    <div class="grid">
+
+        <div class="card app-card">
+            <div class="card-icon">🏥</div>
+            <h3>Healthcare Research</h3>
+            <p>Hospitals could explore collaborative model training while keeping patient datasets within their own systems.</p>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-icon">🏦</div>
+            <h3>Financial Services</h3>
+            <p>Financial institutions could investigate collaborative fraud detection using distributed learning.</p>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-icon">📱</div>
+            <h3>Smart Devices</h3>
+            <p>Connected devices can contribute to learning systems without routinely transferring raw user data.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RESEARCH RESULTS -->
+<section class="section results" id="results">
+
+    <div class="section-label">RESEARCH & EVALUATION</div>
+
+    <h2>Experimental Model Evaluation</h2>
+
+    <p class="section-desc">
+        Validation results from the project's three
+        experimental configurations.
+    </p>
+
+    <div class="result-grid">
+
+        <div class="result-card">
+            <h3>73.94%</h3>
+            <p>IID Accuracy</p>
+        </div>
+
+        <div class="result-card">
+            <h3>72.62%</h3>
+            <p>Non-IID Accuracy</p>
+        </div>
+
+        <div class="result-card">
+            <h3>73.66%</h3>
+            <p>Partial Participation Accuracy</p>
+        </div>
+
+    </div>
+
+    <p class="result-note">
+        These are validation accuracy results from the project's
+        evaluated experimental configurations. They are not
+        guarantees of performance in real-world deployments.
+    </p>
+
+</section>
+
+<!-- PRIVACY -->
+<section class="section">
+
+    <div class="section-label">PRIVACY & RESPONSIBILITY</div>
+
+    <h2>Understanding the Privacy Approach</h2>
+
+    <p class="section-desc">
+        Federated learning changes how data is used during
+        collaborative training, but privacy still requires
+        careful engineering and evaluation.
+    </p>
+
+    <div class="privacy-grid">
+
+        <div class="privacy-card">
+            <h3>✓ Privacy Benefits</h3>
+            <ul>
+                <li>Raw client datasets remain local in this implementation.</li>
+                <li>Model parameters are exchanged with the central server.</li>
+                <li>Clients can participate in collaborative training.</li>
+                <li>Data centralization can be reduced.</li>
+            </ul>
+        </div>
+
+        <div class="privacy-card">
+            <h3>! Important Limitations</h3>
+            <ul>
+                <li>Model updates can still reveal information.</li>
+                <li>Secure aggregation is not implemented in this project.</li>
+                <li>Differential privacy is not implemented.</li>
+                <li>Additional security measures are needed for production use.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+
+    <h2>Explore the Future of Collaborative AI</h2>
+
+    <p>
+        Discover the clients, experiments, model performance
+        and global learning process inside FederatedLearn.
+    </p>
+
+    <a href="/dashboard" class="btn">
+        Enter FederatedLearn Platform →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div>
+        <div class="logo">Federated<span>Learn.</span></div>
+        <p>Privacy-Preserving Collaborative Machine Learning</p>
+    </div>
+
+    <div>
+        <p>Designed & Developed by Bhavya</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

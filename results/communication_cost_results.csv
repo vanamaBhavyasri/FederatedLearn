@@ -1,0 +1,3 @@
+Experiment,Clients Per Round,Rounds,Upload Bytes,Download Bytes,Total Communication Bytes
+Full Participation,5,50,26000,24000,50000
+Partial Participation,3,50,15600,14400,30000

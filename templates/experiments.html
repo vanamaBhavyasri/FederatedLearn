@@ -1,0 +1,551 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiments | FederatedLearn</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #17233c;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #0f172a;
+    padding: 30px 20px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.menu-title {
+    color: #8492a6;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 15px;
+}
+
+.nav a {
+    display: block;
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 13px 15px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #1e3a5f;
+    color: #38bdf8;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    min-width: 0;
+    padding: 35px 40px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* BACK TO DASHBOARD BUTTON */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    padding: 23px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.stat-title {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.stat-value {
+    font-size: 27px;
+    color: #2878d0;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* CHARTS */
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-box {
+    min-height: 300px;
+    min-width: 0;
+}
+
+.chart-container {
+    height: 240px;
+    position: relative;
+}
+
+/* TABLES */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+th {
+    color: #64748b;
+    background: #f8fafc;
+}
+
+.highlight {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.note {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+        overflow: visible;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav a {
+        margin: 0;
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 22px 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">Federated<span>Learn</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/model">Global Model</a>
+        <a href="/clients">Clients</a>
+        <a href="/experiments" class="active">Experiments</a>
+        <a href="/communication">Communication</a>
+        <a href="/performance">Performance</a>
+    </nav>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    
+    <div class="header">
+        <h1>Experiments & Research</h1>
+        <p>Experimental evaluation of the FederatedLearn framework.</p>
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="card">
+            <div class="stat-title">Final IID Accuracy</div>
+            <div class="stat-value">73.94%</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-title">Non-IID Accuracy</div>
+            <div class="stat-value">72.62%</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-title">Communication Rounds</div>
+            <div class="stat-value">5</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-title">Participating Clients</div>
+            <div class="stat-value">5</div>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="charts">
+
+        <div class="card chart-box">
+            <h2 class="section-title">IID vs Non-IID Accuracy</h2>
+            <div class="chart-container">
+                <canvas id="accuracyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card chart-box">
+            <h2 class="section-title">Local Epoch Comparison</h2>
+            <div class="chart-container">
+                <canvas id="epochChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card chart-box">
+            <h2 class="section-title">Communication Cost</h2>
+            <div class="chart-container">
+                <canvas id="communicationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card chart-box">
+            <h2 class="section-title">Robustness Analysis</h2>
+            <div class="chart-container">
+                <canvas id="robustnessChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FINAL MODEL EVALUATION -->
+
+    <div class="card">
+
+        <h2 class="section-title">Final Model Evaluation</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                        <th>Log Loss</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>IID</td>
+                        <td class="highlight">73.94%</td>
+                        <td>76.11%</td>
+                        <td>85.14%</td>
+                        <td>80.37%</td>
+                        <td>0.5163</td>
+                    </tr>
+
+                    <tr>
+                        <td>Non-IID</td>
+                        <td>72.62%</td>
+                        <td>74.01%</td>
+                        <td class="highlight">86.79%</td>
+                        <td>79.89%</td>
+                        <td>0.5196</td>
+                    </tr>
+
+                    <tr>
+                        <td>Partial Participation</td>
+                        <td>73.66%</td>
+                        <td>75.80%</td>
+                        <td>85.14%</td>
+                        <td>80.20%</td>
+                        <td>0.5167</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="note">
+            Results from final_model_evaluation.py. Accuracy, precision,
+            recall and F1 are displayed as percentages.
+        </p>
+
+    </div>
+
+    <!-- COMMUNICATION COST RESULTS -->
+
+    <div class="card">
+
+        <h2 class="section-title">Communication Cost Results</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Participation</th>
+                        <th>Clients / Round</th>
+                        <th>Rounds</th>
+                        <th>Upload Bytes</th>
+                        <th>Download Bytes</th>
+                        <th>Total Bytes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Full Participation</td>
+                        <td>5</td>
+                        <td>50</td>
+                        <td>26,000</td>
+                        <td>24,000</td>
+                        <td>50,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Partial Participation</td>
+                        <td>3</td>
+                        <td>50</td>
+                        <td>15,600</td>
+                        <td>14,400</td>
+                        <td>30,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- CHART.JS -->
+
+<script>
+
+new Chart(document.getElementById("accuracyChart"), {
+    type: "bar",
+    data: {
+        labels: ["IID", "Non-IID", "Partial"],
+        datasets: [{
+            label: "Accuracy (%)",
+            data: [73.94, 72.62, 73.66],
+            backgroundColor: ["#2563eb", "#60a5fa", "#93c5fd"],
+            borderRadius: 7
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: { min: 0, max: 100 }
+        }
+    }
+});
+
+new Chart(document.getElementById("epochChart"), {
+    type: "line",
+    data: {
+        labels: ["1 Epoch", "5 Epochs", "10 Epochs"],
+        datasets: [{
+            label: "Final Accuracy (%)",
+            data: [62.57, 63.04, 69.47],
+            borderColor: "#2563eb",
+            backgroundColor: "#93c5fd",
+            tension: 0.3,
+            fill: false
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: { min: 0, max: 100 }
+        }
+    }
+});
+
+new Chart(document.getElementById("communicationChart"), {
+    type: "bar",
+    data: {
+        labels: ["Full Participation", "Partial Participation"],
+        datasets: [{
+            label: "Communication Bytes",
+            data: [50000, 30000],
+            backgroundColor: ["#2563eb", "#60a5fa"],
+            borderRadius: 7
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+new Chart(document.getElementById("robustnessChart"), {
+    type: "bar",
+    data: {
+        labels: ["IID", "Non-IID"],
+        datasets: [{
+            label: "Mean Accuracy (%)",
+            data: [74.08, 73.77],
+            backgroundColor: ["#2563eb", "#60a5fa"],
+            borderRadius: 7
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: { min: 0, max: 100 }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

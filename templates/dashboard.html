@@ -1,0 +1,573 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FederatedLearn | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #1e293b;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #0f172a;
+    padding: 30px 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.menu-title {
+    color: #8492a6;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 15px;
+}
+
+.nav a {
+    display: block;
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 13px 15px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #1e3a5f;
+    color: #38bdf8;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 35px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.topbar p {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.status {
+    background: #e8f8ef;
+    color: #218653;
+    border: 1px solid #c9edd8;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* BACK TO HOMEPAGE BUTTON */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 20px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* WELCOME */
+
+.welcome {
+    padding: 32px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #ffffff, #eaf3ff);
+    border: 1px solid #dceaff;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #62758e;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.welcome-tag {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 13px;
+    background: #e0edff;
+    border: 1px solid #c9dfff;
+    color: #2878d0;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* SECTION */
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 14px;
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #9bc5f3;
+    box-shadow: 0 8px 20px rgba(40, 120, 208, 0.07);
+}
+
+.stat-label {
+    color: #718096;
+    font-size: 13px;
+}
+
+.stat-value {
+    font-size: 29px;
+    font-weight: 800;
+    color: #2878d0;
+    margin-top: 13px;
+}
+
+.stat-note {
+    color: #91a0b3;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.panel h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.workflow-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    background: #f3f7fc;
+    border: 1px solid #e9eff7;
+    border-radius: 10px;
+}
+
+.workflow-number {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    background: #e2efff;
+    color: #2878d0;
+    font-weight: 700;
+}
+
+.workflow-item h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.workflow-item p {
+    color: #718096;
+    font-size: 11px;
+}
+
+/* OVERVIEW */
+
+.overview-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5eaf2;
+    font-size: 13px;
+}
+
+.overview-item:last-child {
+    border-bottom: none;
+}
+
+.overview-item span:first-child {
+    color: #718096;
+}
+
+.overview-item span:last-child {
+    color: #2878d0;
+    font-weight: 600;
+}
+
+/* PRIVACY */
+
+.privacy {
+    background: linear-gradient(120deg, #edf6ff, #f4f9ff);
+    border: 1px solid #d9eaff;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.privacy h3 {
+    color: #2878d0;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.privacy p {
+    color: #62758e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #91a0b3;
+    font-size: 11px;
+    padding: 30px 0 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav a {
+        margin: 0;
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+
+    .topbar {
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">Federated<span>Learn</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/model">Global Model</a>
+        <a href="/clients">Clients</a>
+        <a href="/experiments">Experiments</a>
+        <a href="/communication">Communication</a>
+        <a href="/performance">Performance</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+    <div>
+        <a href="/" class="back-link">← Back to homepage</a>
+
+        <h1>Dashboard Overview</h1>
+        <p>Monitor your federated learning system and model activity.</p>
+    </div>
+
+    <div class="status">● System Active</div>
+</header>
+
+    <section class="welcome">
+        <h2>Welcome to FederatedLearn</h2>
+
+        <p>
+            A privacy-preserving machine learning platform that enables
+            multiple clients to collaboratively train a shared global model
+            without sharing their original local datasets.
+        </p>
+
+        <div class="welcome-tag">
+            Distributed Intelligence · Privacy-Preserving AI
+        </div>
+    </section>
+
+    <h2 class="section-title">System Statistics</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-label">Total Clients</div>
+            <div class="stat-value">05</div>
+            <div class="stat-note">Participating clients</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Model Features</div>
+            <div class="stat-value">11</div>
+            <div class="stat-note">Input features</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Training Records</div>
+            <div class="stat-value">4,255</div>
+            <div class="stat-note">Distributed local records</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Unit Tests</div>
+            <div class="stat-value">33/33</div>
+            <div class="stat-note">All tests passed</div>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Platform Overview</h2>
+
+    <section class="content-grid">
+
+        <div class="panel">
+            <h3>Federated Learning Workflow</h3>
+
+            <div class="workflow">
+
+                <div class="workflow-item">
+                    <div class="workflow-number">01</div>
+                    <div>
+                        <h4>Local Data Processing</h4>
+                        <p>Each client prepares and processes its own dataset.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-number">02</div>
+                    <div>
+                        <h4>Local Model Training</h4>
+                        <p>Clients independently train their local models.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-number">03</div>
+                    <div>
+                        <h4>Secure Model Updates</h4>
+                        <p>Model parameters are sent to the central server.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-item">
+                    <div class="workflow-number">04</div>
+                    <div>
+                        <h4>Global Model Aggregation</h4>
+                        <p>The server combines client updates using FedAvg.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>System Overview</h3>
+
+            <div class="overview-item">
+                <span>Learning Approach</span>
+                <span>Federated Learning</span>
+            </div>
+
+            <div class="overview-item">
+                <span>Aggregation Algorithm</span>
+                <span>FedAvg</span>
+            </div>
+
+            <div class="overview-item">
+                <span>Architecture</span>
+                <span>Client–Server</span>
+            </div>
+
+            <div class="overview-item">
+                <span>Model Type</span>
+                <span>Global Model</span>
+            </div>
+
+            <div class="overview-item">
+                <span>Communication</span>
+                <span>Model Updates</span>
+            </div>
+
+            <div class="overview-item">
+                <span>Data Strategy</span>
+                <span>Decentralized</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="privacy">
+        <h3>Privacy-Preserving Machine Learning</h3>
+
+        <p>
+            FederatedLearn follows a decentralized learning approach.
+            Client datasets remain on their respective local systems,
+            while only model updates are communicated to the central server.
+            This reduces the need to transfer raw training data and supports
+            collaborative machine learning.
+        </p>
+    </section>
+
+    <footer class="footer">
+        FederatedLearn © 2026 | Privacy-Preserving Distributed Intelligence
+    </footer>
+
+</main>
+
+</body>
+</html>
